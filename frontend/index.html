@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Portal</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="login-container">
+        <!-- User Login Card -->
+        <div class="login-card user-login">
+            <h2 class="login-title">User Login</h2>
+            <form class="login-form" id="userForm">
+                <div class="form-group">
+                    <input type="text" class="form-input" placeholder="Username" required>
+                </div>
+                <div class="form-group">
+                    <div class="password-container">
+                        <input type="password" class="form-input" placeholder="Password" id="userPassword" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('userPassword')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="checkbox-container">
+                    <input type="checkbox" class="checkbox" id="rememberUser">
+                    <label for="rememberUser" class="checkbox-label">Remember Me</label>
+                </div>
+                <button type="submit" class="login-button">Login</button>
+                <div class="login-links">
+                    <a href="#" onclick="showMessage('Forgot Password clicked')">Forgot Password?</a>
+                    <span class="divider">|</span>
+                    <a href="#" onclick="showCreateAccount()">Create an account</a>
+                </div>
+            </form>
+
+            <!-- Create Account Form (Initially Hidden) -->
+            <form class="create-account-form" id="createAccountForm">
+                <div class="form-title">Create New Account</div>
+                <div class="form-group">
+                    <input type="text" class="form-input" placeholder="Full Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" class="form-input" placeholder="Email Address" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" class="form-input" placeholder="Username" required>
+                </div>
+                <div class="form-group">
+                    <div class="password-container">
+                        <input type="password" class="form-input" placeholder="Password" id="createPassword" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('createPassword')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="password-container">
+                        <input type="password" class="form-input" placeholder="Confirm Password" id="confirmPassword" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="login-button">Create Account</button>
+                <div class="login-links">
+                    <a href="#" class="back-to-login" onclick="showLogin()">Back to Login</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Admin Login Card -->
+        <div class="login-card admin-login">
+            <h2 class="login-title">Admin Login</h2>
+            <form class="login-form" id="adminForm">
+                <div class="form-group">
+                    <input type="text" class="form-input" placeholder="Username" required>
+                </div>
+                <div class="form-group">
+                    <div class="password-container">
+                        <input type="password" class="form-input" placeholder="Password" id="adminPassword" required>
+                        <button type="button" class="password-toggle" onclick="togglePassword('adminPassword')">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                                <circle cx="12" cy="12" r="3"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" class="login-button">Login</button>
+                <div class="login-links">
+                    <a href="#" onclick="showMessage('Admin Forgot Password clicked')">Forgot Password?</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Container (Initially Hidden) -->
+    <div class="dashboard-container" style="display:none;">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2>Dashboard</h2>
+                <button class="logout-button" onclick="logout('admin')">Logout</button>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active" onclick="showDashboardSection('overview')">Dashboard</li>
+                    <li onclick="showDashboardSection('overload-logs')">Overload Logs</li>
+                    <li onclick="showDashboardSection('payments')">Payments</li>
+                    <li onclick="showDashboardSection('budgets')">Budgets</li>
+                    <li onclick="showDashboardSection('settings')">Settings</li>
+                    <li onclick="showDashboardSection('cryptos')">Cryptos</li>
+                    <li onclick="showDashboardSection('analytics')">Analytics</li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="dashboard-main">
+            <header class="dashboard-header">
+                <div class="user-info">
+                    <span>Adolr Desulbtiard</span>
+                    <input type="text" placeholder="Search..." class="search-input" />
+                    <span class="balance">$31,200</span>
+                </div>
+                <div class="user-icons">
+                    <div class="icon user-icon"></div>
+                    <div class="icon notification-icon"></div>
+                    <div class="icon settings-icon"></div>
+                </div>
+            </header>
+
+            <!-- Dashboard Overview Section -->
+            <div class="dashboard-section" id="overview-section">
+                <section class="dashboard-overview">
+                    <div class="overview-card blue">
+                        <h3>Overload Detection Log</h3>
+                        <p class="amount">7,18,516</p>
+                        <button class="btn small">+</button>
+                    </div>
+                    <div class="overview-card green">
+                        <h3>Payment Summary</h3>
+                        <p class="amount">$139.00.26</p>
+                        <button class="btn small">-</button>
+                    </div>
+                    <div class="overview-card purple">
+                        <h3>Penalty and Compilation</h3>
+                        <p class="amount">$29.2.551</p>
+                        <button class="btn small">+</button>
+                    </div>
+                    <div class="overview-card orange">
+                        <h3>Penalty Roudlueo</h3>
+                        <p class="amount">$120</p>
+                        <button class="btn small">Send</button>
+                    </div>
+                </section>
+                <section class="dashboard-content">
+                    <div class="partner-section">
+                        <h4>Parter desstomany</h4>
+                        <div class="partner-details">
+                            <div class="partner-graph">[Graph Placeholder]</div>
+                            <ul class="partner-list">
+                                <li>By Trerrial Somacy Servies <span class="checkmark">&#10003;</span></li>
+                                <li>Bg Datdbn Complis, Con <img src="user-avatar.png" alt="User" /></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="analytics-section">
+                        <h4>Analytics and Trends</h4>
+                        <div class="analytics-chart">[Bar Chart Placeholder]</div>
+                    </div>
+                    <div class="admin-loads">
+                        <h4>Admin loards</h4>
+                        <div class="admin-loads-content">
+                            <p>Analytics Compilation 99% Courses</p>
+                            <p>CAFSLB - 7.4%</p>
+                            <div class="summary-box">40 Days Summary</div>
+                        </div>
+                    </div>
+                    <div class="analytics-section">
+                        <h4>Analytics and Trends</h4>
+                        <div class="analytics-chart">[Line Chart Placeholder]</div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Overload Logs Section -->
+            <div class="dashboard-section" id="overload-logs-section" style="display: none;">
+                <div class="section-header">
+                    <h2>Overload Logs</h2>
+                    <div class="section-actions">
+                        <button class="filter-btn">Filter</button>
+                        <button class="export-btn">Export</button>
+                    </div>
+                </div>
+
+                <div class="overload-content">
+                    <div class="overload-table-section">
+                        <div class="table-header">
+                            <h3>Overload Logs</h3>
+                            <div class="table-controls">
+                                <input type="text" placeholder="Search vehicles..." class="search-vehicle">
+                                <select class="status-filter">
+                                    <option value="">All Status</option>
+                                    <option value="active">Active</option>
+                                    <option value="resolved">Resolved</option>
+                                    <option value="pending">Pending</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="overload-table">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Vehicle No.</th>
+                                        <th>Location</th>
+                                        <th>Status</th>
+                                        <th>Details</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="highlight-row">
+                                        <td>
+                                            <div class="vehicle-info">
+                                                <span class="vehicle-number">Anad Rious</span>
+                                                <div class="status-indicator active"></div>
+                                            </div>
+                                        </td>
+                                        <td>2300</td>
+                                        <td><span class="status-badge active">20,500</span></td>
+                                        <td>0000%</td>
+                                        <td>
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="vehicle-info">
+                                                <span class="vehicle-number">OONT</span>
+                                            </div>
+                                        </td>
+                                        <td>2300</td>
+                                        <td><span class="status-badge resolved">20,500</span></td>
+                                        <td>0000%</td>
+                                        <td>
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="vehicle-info">
+                                                <span class="vehicle-number">CGSMN</span>
+                                            </div>
+                                        </td>
+                                        <td>2500</td>
+                                        <td><span class="status-badge pending">20,500</span></td>
+                                        <td>0000%</td>
+                                        <td>
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="vehicle-info">
+                                                <span class="vehicle-number">AROUA</span>
+                                            </div>
+                                        </td>
+                                        <td>2610</td>
+                                        <td><span class="status-badge active">20,400</span></td>
+                                        <td>0000%</td>
+                                        <td>
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="vehicle-info">
+                                                <span class="vehicle-number">SOR</span>
+                                            </div>
+                                        </td>
+                                        <td>2500</td>
+                                        <td><span class="status-badge resolved">10,400</span></td>
+                                        <td>0000%</td>
+                                        <td>
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="vehicle-info">
+                                                <span class="vehicle-number">LUOW</span>
+                                            </div>
+                                        </td>
+                                        <td>3030</td>
+                                        <td><span class="status-badge critical">30,400</span></td>
+                                        <td>0200%</td>
+                                        <td>
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="vehicle-info">
+                                                <span class="vehicle-number">HEDAY</span>
+                                            </div>
+                                        </td>
+                                        <td>4410</td>
+                                        <td><span class="status-badge active">20,400</span></td>
+                                        <td>0000%</td>
+                                        <td>
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="vehicle-info">
+                                                <span class="vehicle-number">VEAMAYT</span>
+                                            </div>
+                                        </td>
+                                        <td>1506</td>
+                                        <td><span class="status-badge pending">20,400</span></td>
+                                        <td>0000%</td>
+                                        <td>
+                                            <button class="action-btn view-btn">View</button>
+                                            <button class="action-btn edit-btn">Edit</button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="overload-analytics">
+                        <div class="chart-section">
+                            <h3>Region-wise Overload Events</h3>
+                            <div class="bar-chart">
+                                <div class="chart-bars">
+                                    <div class="bar" style="height: 80%;" data-value="400"><span class="bar-label">A</span></div>
+                                    <div class="bar" style="height: 100%;" data-value="500"><span class="bar-label">E</span></div>
+                                    <div class="bar" style="height: 60%;" data-value="300"><span class="bar-label">G</span></div>
+                                    <div class="bar" style="height: 70%;" data-value="350"><span class="bar-label">B</span></div>
+                                    <div class="bar" style="height: 65%;" data-value="325"><span class="bar-label">B</span></div>
+                                    <div class="bar" style="height: 40%;" data-value="200"><span class="bar-label">lt</span></div>
+                                    <div class="bar" style="height: 45%;" data-value="225"><span class="bar-label">bt</span></div>
+                                    <div class="bar" style="height: 85%;" data-value="425"><span class="bar-label">10</span></div>
+                                </div>
+                                <div class="chart-info">
+                                    <span class="chart-value">700</span>
+                                    <span class="chart-metric">Pisgzilaurs <span class="info-icon">?</span></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pie-chart-section">
+                            <h3>Violation Types</h3>
+                            <div class="pie-chart-container">
+                                <div class="pie-chart">
+                                    <svg width="200" height="200" viewBox="0 0 200 200">
+                                        <circle cx="100" cy="100" r="80" fill="none" stroke="#6366f1" stroke-width="40" stroke-dasharray="125.6 0" transform="rotate(-90 100 100)"></circle>
+                                        <circle cx="100" cy="100" r="80" fill="none" stroke="#f97316" stroke-width="40" stroke-dasharray="100.5 125.1" stroke-dashoffset="-125.6" transform="rotate(-90 100 100)"></circle>
+                                        <circle cx="100" cy="100" r="80" fill="none" stroke="#22c55e" stroke-width="40" stroke-dasharray="75.4 150.2" stroke-dashoffset="-226.1" transform="rotate(-90 100 100)"></circle>
+                                        <circle cx="100" cy="100" r="80" fill="none" stroke="#3b82f6" stroke-width="40" stroke-dasharray="50.3 200.9" stroke-dashoffset="-301.5" transform="rotate(-90 100 100)"></circle>
+                                        <circle cx="100" cy="100" r="80" fill="none" stroke="#8b5cf6" stroke-width="40" stroke-dasharray="25.1 226.0" stroke-dashoffset="-351.8" transform="rotate(-90 100 100)"></circle>
+                                    </svg>
+                                </div>
+                                <div class="pie-legend">
+                                    <div class="legend-item">
+                                        <span class="legend-color" style="background-color: #6366f1;"></span>
+                                        <span class="legend-text">Bhaenis</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color" style="background-color: #f97316;"></span>
+                                        <span class="legend-text">Overload Region</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color" style="background-color: #22c55e;"></span>
+                                        <span class="legend-text">Melioicd Region</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color" style="background-color: #3b82f6;"></span>
+                                        <span class="legend-text">Outrea Iaza</span>
+                                    </div>
+                                    <div class="legend-item">
+                                        <span class="legend-color" style="background-color: #8b5cf6;"></span>
+                                        <span class="legend-text">Violation Tyros</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Other Dashboard Sections (Hidden by default) -->
+            <div class="dashboard-section" id="payments-section" style="display: none;">
+                <h2>Payment Management</h2>
+                <p>Payment management content will be displayed here.</p>
+            </div>
+
+            <div class="dashboard-section" id="budgets-section" style="display: none;">
+                <h2>Budget Management</h2>
+                <p>Budget management content will be displayed here.</p>
+            </div>
+
+            <div class="dashboard-section" id="settings-section" style="display: none;">
+                <h2>System Settings</h2>
+                <p>System settings content will be displayed here.</p>
+            </div>
+
+            <div class="dashboard-section" id="cryptos-section" style="display: none;">
+                <h2>Crypto Management</h2>
+                <p>Crypto management content will be displayed here.</p>
+            </div>
+
+            <div class="dashboard-section" id="analytics-section" style="display: none;">
+                <h2>Advanced Analytics</h2>
+                <p>Advanced analytics content will be displayed here.</p>
+            </div>
+        </main>
+    </div>
+
+    <!-- User Dashboard Container (Initially Hidden) -->
+    <div class="user-dashboard-container" style="display:none; background-color: #121212; color: white; height: 100vh; width: 100vw; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+        <aside class="sidebar user-sidebar">
+            <div class="sidebar-header">
+                <h2>User Panel</h2>
+                <button class="logout-button" onclick="logout('user')">Logout</button>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="active">Vehicle Settings</li>
+                    <li>Profile & Reports</li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="user-dashboard-main">
+            <header class="user-dashboard-header">
+                <div class="vehicle-info">
+                    <span>Vehicle ID: TN67 E9087</span>
+                </div>
+                <div class="status-info">
+                    <span>Status:</span>
+                    <span class="status-active">Active &#10004;</span>
+                </div>
+            </header>
+            <section class="user-dashboard-content">
+                <div class="weight-warning" style="display: flex; gap: 20px; width: 100%;">
+                    <div class="current-weight" style="flex: 1;">
+                        <h3>Current Weight</h3>
+                        <div class="weight-gauge">
+                            <div class="weight-value">12,500 kg</div>
+                            <div class="weight-limit">Preset Limit: 19,000 kg</div>
+                            <div class="weight-bar">
+                                <div class="weight-bar-fill" style="width: 65%;"></div>
+                            </div>
+                            <div class="weight-alert">Locked due overload</div>
+                        </div>
+                    </div>
+                    <div class="warnings" style="flex: 1;">
+                        <h3>Warnings</h3>
+                        <div class="warning-count">03</div>
+                        <div>attempts left before lock</div>
+                    </div>
+                </div>
+                <div class="penalty-payment" style="display: flex; gap: 20px; width: 100%;">
+                    <div class="penalty-info" style="flex: 1;">
+                        <h3>Penalty & Payment</h3>
+                        <div>Fine Amount: ₹ 2,500.00</div>
+                        <div>Govt. Reference ID: 202400012345</div>
+                        <button class="pay-now-btn">Pay Now</button>
+                    </div>
+                    <div class="payment-receipt" style="flex: 1;">
+                        <h3>Payment Receipt</h3>
+                        <div>Status: <span class="status-success">&#10004; Success</span></div>
+                        <div>Transaction ID: Vehicle Unlocked <span class="status-success">&#10004;</span></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
